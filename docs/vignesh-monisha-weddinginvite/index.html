@@ -7,8 +7,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vignesh &amp; Monisha - Shubha Vivaha">
 <meta property="og:description" content="Join us to celebrate Vignesh &amp; Monisha. Nitchyathartham on 11.12.26; Kalyanam and reception on 20.01.27.">
-<meta property="og:image" content="https://vignesh-1977.github.io/Vignesh_WeddingInvite/vignesh-monisha-weddinginvite/preview.jpg">
-<meta property="og:image:secure_url" content="https://vignesh-1977.github.io/Vignesh_WeddingInvite/vignesh-monisha-weddinginvite/preview.jpg">
+<meta property="og:image" content="https://vignesh-1977.github.io/Vignesh_WeddingInvite/vignesh-monisha-weddinginvite/preview-vignesh-monisha.jpg">
+<meta property="og:image:secure_url" content="https://vignesh-1977.github.io/Vignesh_WeddingInvite/vignesh-monisha-weddinginvite/preview-vignesh-monisha.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vignesh &amp; Monisha - Shubha Vivaha">
 <meta name="twitter:description" content="Join us to celebrate Vignesh &amp; Monisha. Nitchyathartham on 11.12.26; Kalyanam and reception on 20.01.27.">
-<meta name="twitter:image" content="https://vignesh-1977.github.io/Vignesh_WeddingInvite/vignesh-monisha-weddinginvite/preview.jpg">
+<meta name="twitter:image" content="https://vignesh-1977.github.io/Vignesh_WeddingInvite/vignesh-monisha-weddinginvite/preview-vignesh-monisha.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -99,6 +99,7 @@
   .gate-card .corner.tl{ top:12px; left:12px; border-top:2px solid var(--gold); border-left:2px solid var(--gold); }
   .gate-card .corner.tr{ top:12px; right:12px; border-top:2px solid var(--gold); border-right:2px solid var(--gold); }
   .gate-label{ text-align:center; font-size:14px; letter-spacing:2px; color:var(--gold); font-weight:600; }
+  .gate-label .tamil-line{ display:block; margin-top:3px; color:var(--maroon); font-size:12px; letter-spacing:0; }
   .gate-sub{ text-align:center; font-size:15px; color:var(--ink); opacity:0.8; margin:6px 0 18px; }
 
   .gate-photo{
@@ -201,6 +202,7 @@
   .hero-bunting{ display:flex; justify-content:center; gap:22px; margin-bottom:14px; }
   .hero-bunting span{ width:4px; height:18px; background:var(--gold-light); border-radius:3px; }
   .hero-eyebrow{ font-size:14px; letter-spacing:2px; color:var(--gold-light); font-weight:600; }
+  .hero-eyebrow .tamil-line{ display:block; margin-top:5px; font-size:16px; letter-spacing:0; font-weight:500; }
   .hero-sub{ font-size:14px; color:#F3E6C8; opacity:1; margin:14px auto 8px; max-width:340px; }
   .hero-name{ font-size:26px; font-weight:600; color:var(--gold-light); line-height:1.15; margin:4px 0; background:linear-gradient(120deg,#E3C468 0%,#F5E6A8 45%,#E3C468 55%,#C9A227 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-shadow:0 1px 20px rgba(227,196,104,0.25); letter-spacing:0.5px; }
   .hero-weds{ font-size:13px; letter-spacing:2px; font-style:italic; color:#EADFC2; margin:6px 0; }
@@ -212,8 +214,80 @@
   .hero-place{ font-size:13px; color:#F3E6C8; opacity:1; }
   .hero-bunting.bottom{ margin-top:18px; margin-bottom:0; }
 
+  .temple-journey{ position:relative; height:190vh; margin:34px 14px; }
+  .journey-stage{
+    position:sticky; top:12px; height:min(72vh,560px); min-height:400px;
+    overflow:hidden; isolation:isolate; border:1px solid rgba(201,162,39,.45);
+    border-radius:20px; box-shadow:0 18px 38px rgba(44,24,26,.18);
+    background:linear-gradient(180deg,#f4d9a8 0%,#fff0cc 47%,#bd9c63 48%,#79603f 100%);
+  }
+  .journey-stage::after{
+    content:""; position:absolute; inset:0; z-index:6; pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.2),transparent 40%,rgba(45,28,18,.12));
+  }
+  .journey-heading{ position:absolute; z-index:7; top:20px; left:14px; right:14px; text-align:center; }
+  .journey-heading .eyebrow{ color:#75520d; font-size:11px; }
+  .journey-heading h2{ margin:4px 0 0; color:var(--maroon); font-size:clamp(22px,6vw,30px); line-height:1.1; }
+  .journey-caption{ margin:6px 0 0; color:var(--ink-muted); font-size:13px; }
+  .journey-arrival{ display:none; }
+  .temple-journey.arrived .journey-prompt{ display:none; }
+  .temple-journey.arrived .journey-arrival{ display:inline; }
+  .journey-sun{
+    position:absolute; top:112px; left:13%; width:58px; height:58px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#fff8d8,#edbd69);
+    box-shadow:0 0 36px 12px rgba(255,224,151,.36); z-index:0;
+  }
+  .journey-hills{
+    position:absolute; z-index:1; left:-8%; right:-8%; bottom:16%; height:34%;
+    background:linear-gradient(145deg,#c8a86c,#8b7049);
+    clip-path:polygon(0 100%,0 57%,16% 34%,31% 62%,47% 20%,62% 54%,78% 29%,100% 59%,100% 100%);
+  }
+  .journey-temple{
+    position:absolute; z-index:2; right:-4%; bottom:11%; width:58%; height:73%;
+    object-fit:contain; object-position:center bottom; transform:scale(var(--temple-scale,.78));
+    transform-origin:center bottom; filter:drop-shadow(0 8px 12px rgba(48,31,17,.24));
+  }
+  .journey-ground{
+    position:absolute; z-index:3; inset:auto 0 0; height:22%;
+    background:linear-gradient(180deg,#a7895a,#665239);
+  }
+  .journey-route{ position:absolute; z-index:4; left:0; bottom:7%; width:100%; height:35%; overflow:visible; }
+  .journey-route-shadow{ fill:none; stroke:rgba(75,53,31,.24); stroke-width:20; stroke-linecap:round; }
+  .journey-route-line{ fill:none; stroke:rgba(255,242,207,.86); stroke-width:6; stroke-linecap:round; stroke-dasharray:2 15; }
+  .journey-couple{
+    position:absolute; z-index:5; left:var(--journey-x,8%); bottom:var(--journey-bottom,8%);
+    width:clamp(98px,30vw,142px); transform:translateX(-50%) scale(var(--journey-scale,1));
+    transform-origin:bottom center; will-change:left,transform;
+  }
+  .journey-couple-art{
+    display:block; width:100%; height:auto; overflow:visible;
+    filter:drop-shadow(0 5px 4px rgba(50,30,18,.22));
+    animation:journey-body-bob .5s ease-in-out infinite alternate;
+  }
+  .journey-leg{
+    transform-box:fill-box; transform-origin:50% 0;
+    animation:journey-step .46s ease-in-out infinite alternate;
+  }
+  .journey-leg.alternate{ animation-delay:-.23s; }
+  .journey-destination{
+    position:absolute; z-index:7; right:10px; bottom:10px; max-width:58%;
+    padding:5px 9px; border:1px solid rgba(255,242,207,.75); border-radius:999px;
+    background:rgba(76,45,24,.76); color:#fff4d6; font-size:10px; letter-spacing:.6px;
+    text-align:center;
+  }
+  .temple-journey.arrived .journey-leg,
+  .temple-journey.arrived .journey-couple-art{ animation:none; }
+  @keyframes journey-body-bob{ to{ transform:translateY(-3px); } }
+  @keyframes journey-step{ to{ transform:rotate(16deg); } }
+
   .section{ padding:44px 24px 8px; text-align:center; }
   .section h2{ font-size:30px; font-weight:600; color:var(--maroon); margin:6px 0 0; }
+
+  @media (prefers-reduced-motion:reduce){
+    .temple-journey{ height:auto; }
+    .journey-stage{ position:relative; top:auto; }
+    .journey-leg,.journey-couple-art{ animation:none; }
+  }
 
   .quote-card{
     background:var(--white-card); border:1px solid rgba(201,162,39,0.4);
@@ -417,7 +491,7 @@
     </div>
     <div class="gate-card">
       <div class="corner tl"></div><div class="corner tr"></div>
-      <p class="gate-label">‖ Shubha Vivaha ‖</p>
+      <p class="gate-label">‖ Shubha Vivaha ‖<span class="tamil-line" lang="ta">சுப முகூர்த்தம்</span></p>
       <p class="gate-sub">The wedding invitation of</p>
       <div class="gate-photo gate-photo-img gate-photo-tall">
         <img src="assets/photo-1.jpg" alt="Vignesh and Monisha wedding illustration" />
@@ -440,7 +514,7 @@
   <div class="hero-card">
     <div class="hero-bunting"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="hero-photo"><img src="assets/photo-2.jpg" alt="Radha Krishna illustration" /></div>
-    <p class="hero-eyebrow">‖ Shubha Vivaha Mahotsavam ‖</p>
+    <p class="hero-eyebrow">‖ Shubha Vivaha Mahotsavam ‖<span class="tamil-line" lang="ta">சுப முகூர்த்தம்</span></p>
     <p class="hero-sub">With the blessings of the Almighty and our elders, we joyfully invite you to the wedding of</p>
     <div class="hero-name">Vignesh</div>
     <p class="hero-weds">- weds -</p>
@@ -453,6 +527,67 @@
     <p class="hero-place">in Madurai</p>
     <div class="hero-bunting bottom"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   </div>
+
+  <section class="temple-journey" id="temple-journey" aria-labelledby="journey-title">
+    <div class="journey-stage">
+      <div class="journey-heading">
+        <p class="eyebrow">A journey of two hearts</p>
+        <h2 id="journey-title">Walking to our sacred beginning</h2>
+        <p class="journey-caption" aria-live="polite">
+          <span class="journey-prompt">Scroll to walk with us</span>
+          <span class="journey-arrival">Together at the temple</span>
+        </p>
+      </div>
+      <div class="journey-sun" aria-hidden="true"></div>
+      <div class="journey-hills" aria-hidden="true"></div>
+      <img class="journey-temple" src="assets/temple.webp" alt="" aria-hidden="true">
+      <div class="journey-ground" aria-hidden="true"></div>
+      <svg class="journey-route" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+        <path class="journey-route-shadow" d="M-20 260 C180 264 280 250 400 225 S640 205 780 165 S920 130 1030 125"/>
+        <path class="journey-route-line" d="M-20 260 C180 264 280 250 400 225 S640 205 780 165 S920 130 1030 125"/>
+      </svg>
+      <div class="journey-couple" aria-hidden="true">
+        <svg class="journey-couple-art" viewBox="0 0 190 170">
+          <ellipse cx="96" cy="161" rx="68" ry="8" fill="rgba(58,38,22,.24)"/>
+          <g transform="translate(53 126)">
+            <g class="journey-leg"><path d="M0 0 L-5 18 L-12 30 M-12 30 L0 31" fill="none" stroke="#f0dec1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-1 31 L4 31" stroke="#5d2f28" stroke-width="6" stroke-linecap="round"/></g>
+          </g>
+          <g transform="translate(70 126)">
+            <g class="journey-leg alternate"><path d="M0 0 L6 18 L12 30 M12 30 L24 31" fill="none" stroke="#f0dec1" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 31 L26 31" stroke="#5d2f28" stroke-width="6" stroke-linecap="round"/></g>
+          </g>
+          <g transform="translate(121 135)">
+            <g class="journey-leg alternate"><path d="M0 0 L-4 17 L-10 26 M-10 26 L1 28" fill="none" stroke="#8b1e28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g>
+          <g transform="translate(141 135)">
+            <g class="journey-leg"><path d="M0 0 L5 17 L12 26 M12 26 L23 27" fill="none" stroke="#8b1e28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </g>
+          <path d="M43 69 Q61 60 79 69 L84 126 Q63 133 40 126Z" fill="#f6e8cd" stroke="#b48b3e" stroke-width="2"/>
+          <path d="M54 69 L63 83 L73 68 L78 124 L65 128 L61 84 L51 125 L45 124Z" fill="#8b1e28"/>
+          <path d="M47 78 L37 93 L51 101 M76 77 L91 88 L104 92" fill="none" stroke="#d0a080" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="62" cy="47" r="11" fill="#bd8464"/>
+          <path d="M49 44 Q45 30 55 24 Q65 17 75 26 Q81 34 76 43 L68 39 L58 42Z" fill="#e4bd62" stroke="#a77c28" stroke-width="2"/>
+          <path d="M54 28 Q62 23 73 28 M62 23 L63 18" fill="none" stroke="#fff0b6" stroke-width="2" stroke-linecap="round"/>
+          <path d="M48 72 L61 81 L75 70" fill="none" stroke="#d2ad64" stroke-width="3"/>
+          <path d="M61 84 L63 121" stroke="#d2ad64" stroke-width="2"/>
+          <path d="M98 91 Q105 95 112 90 L121 84" fill="none" stroke="#bd8464" stroke-width="6" stroke-linecap="round"/>
+          <path d="M105 81 Q123 72 145 81 L161 136 Q134 149 104 137Z" fill="#8b1e28" stroke="#d2ad64" stroke-width="2"/>
+          <path d="M108 125 Q133 136 157 125 L161 137 Q134 151 104 137Z" fill="#d2ad64"/>
+          <path d="M111 90 Q128 99 151 88 L148 102 Q127 111 108 101Z" fill="#b52d3a" stroke="#e5c76d" stroke-width="2"/>
+          <path d="M117 27 Q125 17 138 21 Q153 25 153 43 L148 69 L140 62 L132 51 L121 58Z" fill="#5a2926"/>
+          <circle cx="132" cy="44" r="10" fill="#c99478"/>
+          <path d="M118 36 Q119 21 135 20 Q151 21 153 38 L148 43 Q143 31 130 30 Q124 37 118 36Z" fill="#8b1e28" stroke="#d2ad64" stroke-width="2"/>
+          <path d="M129 24 L133 18 L137 25" fill="#e7c56e" stroke="#a77c28" stroke-width="1.5"/>
+          <path d="M121 55 Q132 61 143 54" fill="none" stroke="#e7c56e" stroke-width="2"/>
+          <circle cx="121" cy="49" r="2" fill="#f5d875"/>
+          <circle cx="143" cy="49" r="2" fill="#f5d875"/>
+          <path d="M122 64 L117 77 M143 63 L150 75" stroke="#e7c56e" stroke-width="3" stroke-linecap="round"/>
+          <path d="M105 82 L113 89 M151 80 L144 89" stroke="#e7c56e" stroke-width="2"/>
+          <circle cx="107" cy="93" r="3" fill="#e7c56e"/>
+        </svg>
+      </div>
+      <p class="journey-destination">Meenakshi Amman Temple · Madurai</p>
+    </div>
+  </section>
 
   <!-- Save the Date -->
   <div class="section">
@@ -620,6 +755,41 @@
   // Prevent the browser from restoring a previous scroll position on refresh
   if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
   window.scrollTo(0, 0);
+
+  // ---------- Scroll-linked journey to the temple ----------
+  var journeyTrack = document.getElementById('temple-journey');
+  var journeyStage = journeyTrack && journeyTrack.querySelector('.journey-stage');
+  if (journeyTrack && journeyStage) {
+    var journeyTemple = journeyStage.querySelector('.journey-temple');
+    var journeyCouple = journeyStage.querySelector('.journey-couple');
+    var journeyFrame = null;
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function updateTempleJourney(){
+      journeyFrame = null;
+      var scrollRange = journeyTrack.offsetHeight - journeyStage.offsetHeight;
+      var progress = scrollRange > 0
+        ? Math.max(0, Math.min(1, (12 - journeyTrack.getBoundingClientRect().top) / scrollRange))
+        : 1;
+      if (reducedMotion) progress = 1;
+
+      var startX = journeyStage.clientWidth * 0.12;
+      var templeDoorX = journeyTemple.offsetLeft + journeyTemple.offsetWidth * 0.5;
+      journeyCouple.style.setProperty('--journey-x', (startX + (templeDoorX - startX) * progress) + 'px');
+      journeyCouple.style.setProperty('--journey-bottom', (8 + progress * 10).toFixed(2) + '%');
+      journeyCouple.style.setProperty('--journey-scale', (1.02 - progress * 0.22).toFixed(3));
+      journeyTemple.style.setProperty('--temple-scale', (0.78 + progress * 0.22).toFixed(3));
+      journeyTrack.classList.toggle('arrived', progress >= 0.99);
+    }
+
+    function scheduleTempleJourneyUpdate(){
+      if (journeyFrame === null) journeyFrame = window.requestAnimationFrame(updateTempleJourney);
+    }
+
+    window.addEventListener('scroll', scheduleTempleJourneyUpdate, { passive:true });
+    window.addEventListener('resize', scheduleTempleJourneyUpdate);
+    updateTempleJourney();
+  }
 
   // ---------- Elegant falling jasmine and marigold flowers ----------
   var field = document.getElementById('petals');
