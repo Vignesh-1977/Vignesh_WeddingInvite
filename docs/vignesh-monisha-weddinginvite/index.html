@@ -214,9 +214,9 @@
   .hero-place{ font-size:13px; color:#F3E6C8; opacity:1; }
   .hero-bunting.bottom{ margin-top:18px; margin-bottom:0; }
 
-  .temple-journey{ position:relative; height:190vh; margin:34px 14px; }
+  .temple-journey{ position:relative; height:220vh; height:220svh; margin:34px 14px; }
   .journey-stage{
-    position:sticky; top:12px; height:min(72vh,560px); min-height:400px;
+    position:sticky; top:0; height:100vh; height:100svh;
     overflow:hidden; isolation:isolate; border:1px solid rgba(201,162,39,.45);
     border-radius:20px; box-shadow:0 18px 38px rgba(44,24,26,.18);
     background:linear-gradient(180deg,#f4d9a8 0%,#fff0cc 47%,#bd9c63 48%,#79603f 100%);
@@ -227,7 +227,7 @@
   }
   .journey-heading{ position:absolute; z-index:7; top:20px; left:14px; right:14px; text-align:center; }
   .journey-heading .eyebrow{ color:#75520d; font-size:11px; }
-  .journey-heading h2{ margin:4px 0 0; color:var(--maroon); font-size:clamp(22px,6vw,30px); line-height:1.1; }
+  .journey-heading h2{ margin:4px 0 0; color:var(--maroon); font-size:clamp(20px,5vw,30px); line-height:1.1; }
   .journey-caption{ margin:6px 0 0; color:var(--ink-muted); font-size:13px; }
   .journey-arrival{ display:none; }
   .temple-journey.arrived .journey-prompt{ display:none; }
@@ -243,20 +243,22 @@
     clip-path:polygon(0 100%,0 57%,16% 34%,31% 62%,47% 20%,62% 54%,78% 29%,100% 59%,100% 100%);
   }
   .journey-temple{
-    position:absolute; z-index:2; right:-4%; bottom:11%; width:58%; height:73%;
-    object-fit:contain; object-position:center bottom; transform:scale(var(--temple-scale,.78));
-    transform-origin:center bottom; filter:drop-shadow(0 8px 12px rgba(48,31,17,.24));
+    position:absolute; z-index:3; right:6%; bottom:8%;
+    width:clamp(64px,20vw,88px); height:min(22vh,170px); height:min(22svh,170px);
+    object-fit:contain; object-position:center bottom;
+    filter:drop-shadow(0 5px 8px rgba(48,31,17,.22));
   }
   .journey-ground{
-    position:absolute; z-index:3; inset:auto 0 0; height:22%;
+    position:absolute; z-index:2; inset:auto 0 0; height:17%;
     background:linear-gradient(180deg,#a7895a,#665239);
   }
-  .journey-route{ position:absolute; z-index:4; left:0; bottom:7%; width:100%; height:35%; overflow:visible; }
+  .journey-route{ position:absolute; z-index:4; left:0; bottom:5%; width:100%; height:20%; overflow:visible; }
   .journey-route-shadow{ fill:none; stroke:rgba(75,53,31,.24); stroke-width:20; stroke-linecap:round; }
   .journey-route-line{ fill:none; stroke:rgba(255,242,207,.86); stroke-width:6; stroke-linecap:round; stroke-dasharray:2 15; }
   .journey-couple{
-    position:absolute; z-index:5; left:var(--journey-x,8%); bottom:var(--journey-bottom,8%);
-    width:clamp(98px,30vw,142px); transform:translateX(-50%) scale(var(--journey-scale,1));
+    position:absolute; z-index:5; left:var(--journey-x,8%);
+    bottom:calc(8% + env(safe-area-inset-bottom, 0px));
+    width:clamp(56px,18vw,78px); transform:translateX(-50%) scale(var(--journey-scale,1));
     transform-origin:bottom center; will-change:left,transform;
   }
   .journey-couple-art{
@@ -270,8 +272,8 @@
   }
   .journey-leg.alternate{ animation-delay:-.23s; }
   .journey-destination{
-    position:absolute; z-index:7; right:10px; bottom:10px; max-width:58%;
-    padding:5px 9px; border:1px solid rgba(255,242,207,.75); border-radius:999px;
+    position:absolute; z-index:7; top:60%; right:10px; max-width:58%;
+    margin:0; padding:5px 9px; border:1px solid rgba(255,242,207,.75); border-radius:999px;
     background:rgba(76,45,24,.76); color:#fff4d6; font-size:10px; letter-spacing:.6px;
     text-align:center;
   }
@@ -543,8 +545,8 @@
       <img class="journey-temple" src="assets/temple.webp" alt="" aria-hidden="true">
       <div class="journey-ground" aria-hidden="true"></div>
       <svg class="journey-route" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
-        <path class="journey-route-shadow" d="M-20 260 C180 264 280 250 400 225 S640 205 780 165 S920 130 1030 125"/>
-        <path class="journey-route-line" d="M-20 260 C180 264 280 250 400 225 S640 205 780 165 S920 130 1030 125"/>
+        <path class="journey-route-shadow" d="M-20 280 C180 282 280 276 400 268 S640 258 780 250 S920 244 1030 240"/>
+        <path class="journey-route-line" d="M-20 280 C180 282 280 276 400 268 S640 258 780 250 S920 244 1030 240"/>
       </svg>
       <div class="journey-couple" aria-hidden="true">
         <svg class="journey-couple-art" viewBox="0 0 190 170">
@@ -769,16 +771,14 @@
       journeyFrame = null;
       var scrollRange = journeyTrack.offsetHeight - journeyStage.offsetHeight;
       var progress = scrollRange > 0
-        ? Math.max(0, Math.min(1, (12 - journeyTrack.getBoundingClientRect().top) / scrollRange))
+        ? Math.max(0, Math.min(1, -journeyTrack.getBoundingClientRect().top / scrollRange))
         : 1;
       if (reducedMotion) progress = 1;
 
       var startX = journeyStage.clientWidth * 0.12;
       var templeDoorX = journeyTemple.offsetLeft + journeyTemple.offsetWidth * 0.5;
       journeyCouple.style.setProperty('--journey-x', (startX + (templeDoorX - startX) * progress) + 'px');
-      journeyCouple.style.setProperty('--journey-bottom', (8 + progress * 10).toFixed(2) + '%');
-      journeyCouple.style.setProperty('--journey-scale', (1.02 - progress * 0.22).toFixed(3));
-      journeyTemple.style.setProperty('--temple-scale', (0.78 + progress * 0.22).toFixed(3));
+      journeyCouple.style.setProperty('--journey-scale', (1 - progress * 0.1).toFixed(3));
       journeyTrack.classList.toggle('arrived', progress >= 0.99);
     }
 
